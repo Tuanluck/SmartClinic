@@ -15,8 +15,5 @@ router.get("/admin", protect, adminOnly, (req, res) => {
 router.get("/user", protect, (req, res) => {
   res.json({ message: "Welcome User!" });
 });
-router.get("/doctor", protect, doctorOnly, (req, res) => {
-  res.json({ message: "Welcome Doctor!" });
-});
 
 export default router;

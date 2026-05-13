@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SmartClinic — Giao diện mẫu</title>
+
+  <!-- Swiper (hero carousel) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+  <!-- Simple icons (optional) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/boxicons/2.1.4/css/boxicons.min.css" />
+
+  <style>
+    /* ---------- RESET & BASE ---------- */
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; color:#0f1724; background:#f5f7fb}
+    a{color:inherit;text-decoration:none}
+    button{font-family:inherit}
+    /* ---------- LAYOUT ---------- */
+    .container{max-width:1200px;margin:0 auto;padding:0 16px}
+    header{background:linear-gradient(90deg,#0ea5a4 0%, #0369a1 100%);color:white;position:sticky;top:0;z-index:50;box-shadow:0 6px 18px rgba(2,6,23,0.15)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand .logo{width:44px;height:44px;border-radius:10px;background:white;color:#0369a1;display:flex;align-items:center;justify-content:center;font-weight:700}
+    nav ul{display:flex;gap:12px;align-items:center;margin:0;padding:0;list-style:none}
+    nav li a{padding:8px 12px;border-radius:8px;display:inline-block}
+    nav li a:hover{background:rgba(255,255,255,0.08)}
+    .actions{display:flex;gap:8px;align-items:center}
+    .btn{background:white;color:#0369a1;padding:8px 12px;border-radius:8px;border:none;cursor:pointer;font-weight:600}
+    .btn.ghost{background:transparent;color:white;border:1px solid rgba(255,255,255,0.16)}
+    .btn.small{padding:6px 10px;font-size:14px}
+    /* ---------- HERO ---------- */
+    .hero{padding:36px 0 28px}
+    .hero-grid{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+    .card{background:white;border-radius:14px;padding:20px;box-shadow:0 8px 30px rgba(2,6,23,0.06)}
+    .hero h1{margin:0 0 12px;font-size:28px}
+    .hero p{margin:0 0 16px;color:#475569}
+    .search-row{display:flex;gap:8px}
+    .input{flex:1;padding:12px;border-radius:10px;border:1px solid #e6eef8}
+    .select{padding:12px;border-radius:10px;border:1px solid #e6eef8}
+    /* ---------- DOCTOR CARDS ---------- */
+    .section{padding:28px 0}
+    .section h2{margin:0 0 16px;font-size:20px}
+    .grid-3{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+    .doctor-card{display:flex;gap:12px;align-items:flex-start}
+    .avatar{width:72px;height:72px;border-radius:12px;background:linear-gradient(180deg,#60a5fa,#0284c7);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px}
+    .tag{display:inline-block;padding:6px 8px;border-radius:999px;background:#e6f6f6;color:#065f46;font-weight:600;font-size:13px}
+    .card-footer{display:flex;gap:8px;align-items:center;margin-top:12px}
+    /* ---------- MODAL ---------- */
+    .overlay{position:fixed;inset:0;background:rgba(2,6,23,0.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:60}
+    .overlay.show{display:flex}
+    .modal{width:100%;max-width:720px;background:white;border-radius:12px;padding:18px;box-shadow:0 24px 50px rgba(2,6,23,0.2)}
+    .modal .row{display:flex;gap:12px;flex-wrap:wrap}
+    .modal label{font-size:13px;color:#334155;margin-bottom:6px;display:block}
+    .modal input,.modal select,.modal textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef8}
+    .modal .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+    /* ---------- APPOINTMENTS TABLE ---------- */
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:10px;border-bottom:1px solid #eef2f7;text-align:left}
+    th{color:#475569;font-weight:700;font-size:13px}
+    /* ---------- SIDEBAR LAYOUT ---------- */
+    .cols{display:grid;grid-template-columns:1fr 340px;gap:18px}
+    .mini-card{padding:12px;border-radius:10px;background:linear-gradient(180deg,#ffffff,#fbfdff);border:1px solid #eef6fb}
+    /* ---------- FOOTER ---------- */
+    footer{padding:18px 0;color:#718096;font-size:14px}
+    .footer-grid{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width:980px){
+      .hero-grid{grid-template-columns:1fr}
+      .cols{grid-template-columns:1fr}
+      nav ul{display:none}
+    }
+    @media (max-width:520px){
+      .brand .text{display:none}
+    }
+    /* small helpers */
+    .muted{color:#6b7280;font-size:14px}
+    .pill{padding:6px 10px;background:#eef2ff;border-radius:999px;color:#3730a3;font-weight:600;font-size:13px}
+  </style>
+</head>
+<body>
+
+  <!-- HEADER / NAVBAR -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">SC</div>
+        <div class="text">
+          <div style="font-weight:700">SmartClinic</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.9)">Phòng khám mẫu</div>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#home">Trang chủ</a></li>
+          <li><a href="#doctors">Bác sĩ</a></li>
+          <li><a href="#services">Dịch vụ</a></li>
+          <li><a href="#about">Giới thiệu</a></li>
+        </ul>
+      </nav>
+
+      <div class="actions">
+        <div class="pill" id="currentRole">Vai trò: <span id="roleText">Khách</span></div>
+        <button class="btn small" onclick="openLogin()">Đăng nhập</button>
+        <button class="btn ghost small" onclick="openRegister()">Đăng ký</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main class="container">
+    <section id="home" class="hero">
+      <div class="hero-grid">
+        <div class="card">
+          <h1>Chăm sóc sức khỏe chuyên nghiệp — SmartClinic</h1>
+          <p>Đặt lịch khám nhanh, xem hồ sơ y tế, bác sĩ duyệt lịch, tạo bệnh án và đơn thuốc — tất cả trong một giao diện đơn giản, thân thiện.</p>
+
+          <div class="search-row" style="margin-top:10px">
+            <input id="searchInput" class="input" placeholder="Tìm bác sĩ, chuyên khoa, triệu chứng..." />
+            <select id="specialtyFilter" class="select" style="width:180px">
+              <option value="">Tất cả chuyên khoa</option>
+              <option>Tim mạch</option>
+              <option>Da liễu</option>
+              <option>Nhi khoa</option>
+              <option>Răng hàm mặt</option>
+              <option>Khám tổng quát</option>
+            </select>
+            <button class="btn" onclick="filterDoctors()">Tìm</button>
+          </div>
+
+          <div style="margin-top:18px;display:flex;gap:10px">
+            <div class="mini-card">
+              <div style="font-size:12px;color:#0f1724">Số bác sĩ</div>
+              <div style="font-weight:700;font-size:20px" id="statDoctors">—</div>
+            </div>
+            <div class="mini-card">
+              <div style="font-size:12px;color:#0f1724">Lịch đã đặt</div>
+              <div style="font-weight:700;font-size:20px" id="statAppointments">—</div>
+            </div>
+            <div class="mini-card">
+              <div style="font-size:12px;color:#0f1724">Doanh thu (mẫu)</div>
+              <div style="font-weight:700;font-size:20px" id="statRevenue">0₫</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <!-- Hero carousel using Swiper -->
+          <div class="card" style="padding:0;overflow:hidden">
+            <div class="swiper" id="heroSwiper" style="height:240px">
+              <div class="swiper-wrapper">
+                <div class="swiper-slide" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#e0f2fe,#fff)"><img src="https://images.unsplash.com/photo-1580281657525-6b1f5b7f2f59?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=1" alt="clinic" style="height:240px;object-fit:cover;width:100%"></div>
+                <div class="swiper-slide" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#e6fffa,#fff)"><img src="https://images.unsplash.com/photo-1580281657525-6b1f5b7f2f59?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=2" alt="doctor" style="height:240px;object-fit:cover;width:100%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick actions -->
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button class="btn small" onclick="openBookModal()">Đặt lịch nhanh</button>
+            <button class="btn ghost small" onclick="openMyAppointments()">Lịch của tôi</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOCTORS LIST -->
+    <section id="doctors" class="section">
+      <h2>Danh sách bác sĩ</h2>
+      <div class="grid-3" id="doctorsList"></div>
+    </section>
+
+    <!-- MAIN AREA WITH SIDEBAR: APPOINTMENTS + DASHBOARD -->
+    <section class="section">
+      <div class="cols">
+        <div>
+          <div class="card">
+            <h3 style="margin:0 0 8px">Tìm kiếm và nội dung</h3>
+            <p class="muted">Bạn có thể thử đặt lịch mẫu, xem hồ sơ, hoặc chuyển vai trò (Khách / Bác sĩ / Admin) để kiểm tra giao diện quản lý.</p>
+
+            <!-- APPOINTMENTS TABLE -->
+            <div style="margin-top:16px">
+              <h4 style="margin:0 0 8px">Danh sách lịch đã đặt (cục bộ)</h4>
+              <div style="overflow:auto">
+                <table id="apTable">
+                  <thead><tr><th>Bệnh nhân</th><th>Bác sĩ</th><th>Ngày giờ</th><th>Trạng thái</th><th></th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- DOCTOR / ADMIN VIEWS (togglable) -->
+          <div id="roleViews" style="margin-top:12px"></div>
+        </div>
+
+        <aside>
+          <div class="mini-card">
+            <h4 style="margin:0 0 8px">Chuyển vai trò (demo)</h4>
+            <p class="muted" style="margin:0 0 8px">Thử chuyển xem giao diện cho từng role (không liên kết server).</p>
+            <div style="display:flex;gap:8px">
+              <button class="btn small" onclick="setRole('guest')">Khách</button>
+              <button class="btn small" onclick="setRole('user')">Bệnh nhân</button>
+              <button class="btn small" onclick="setRole('doctor')">Bác sĩ</button>
+              <button class="btn small" onclick="setRole('admin')">Admin</button>
+            </div>
+          </div>
+
+          <div class="mini-card" style="margin-top:12px">
+            <h4 style="margin:0 0 8px">Thống kê nhanh</h4>
+            <canvas id="revChart" width="300" height="180"></canvas>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section">
+      <h2>Dịch vụ tiêu biểu</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3 style="margin:0 0 8px">Khám tổng quát</h3>
+          <p class="muted">Khám ban đầu, xét nghiệm cơ bản, tư vấn.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 8px">Khám chuyên khoa</h3>
+          <p class="muted">Tim mạch, da liễu, nhi khoa, răng hàm mặt...</p>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 8px">Tư vấn trực tuyến</h3>
+          <p class="muted">Tư vấn online, tái khám từ xa.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="card">
+        <h2>Về SmartClinic</h2>
+        <p class="muted">Giao diện mẫu SmartClinic phục vụ demo chức năng: user, doctor, admin. Hệ thống thật sẽ cần backend để lưu user, lịch hẹn, bệnh án, và gửi email/notification.</p>
+        <p class="muted">File này cung cấp UI front-end thuần để Cậu Chủ dễ tiếp tục phát triển hoặc tích hợp với Java Spring Boot / Node / MySQL.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-grid">
+      <div>© <strong>SmartClinic</strong> — Mẫu giao diện. Thiết kế bởi Peter.</div>
+      <div class="muted">Liên hệ: peter@local.dev</div>
+    </div>
+  </footer>
+
+  <!-- MODALS -->
+  <div id="overlay" class="overlay">
+    <div class="modal" role="dialog" aria-modal="true" id="modalContent">
+      <!-- Content populated by JS -->
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.3.0/dist/chart.umd.min.js"></script>
+
+  <script>
+  /************************************************************************
+   * SmartClinic — Single file demo JS
+   * Features:
+   * - Mock doctors list
+   * - Filter/search
+   * - Open modal to view doctor detail and book appointment
+   * - Store appointments in localStorage (client-side demo)
+   * - Simple role switching (guest/user/doctor/admin) to show different UIs
+   * - Render a sample revenue chart
+   *************************************************************************/
+
+  // ---------- MOCK DATA ----------
+  const doctors = [
+    {id:1, name:'BS. Nguyễn Văn A', title:'Tim mạch', exp:12, avatar:'NV', fee:350000, specialties:['Tim mạch','Khám tổng quát']},
+    {id:2, name:'BS. Lê Thị B', title:'Da liễu', exp:8, avatar:'LB', fee:250000, specialties:['Da liễu']},
+    {id:3, name:'BS. Trần C', title:'Nhi khoa', exp:6, avatar:'TC', fee:150000, specialties:['Nhi khoa']},
+    {id:4, name:'BS. Phạm D', title:'Răng hàm mặt', exp:10, avatar:'PD', fee:400000, specialties:['Răng hàm mặt']},
+    {id:5, name:'BS. Hoàng E', title:'Khám tổng quát', exp:5, avatar:'HE', fee:200000, specialties:['Khám tổng quát']},
+  ];
+
+  // initial role: guest
+  let role = localStorage.getItem('sc_role') || 'guest';
+
+  // appointment store key
+  const APPT_KEY = 'sc_appointments_v1';
+
+  // ---------- UTIL ----------
+  function $(q, root=document){return root.querySelector(q)}
+  function $all(q, root=document){return Array.from(root.querySelectorAll(q))}
+
+  // ---------- RENDER DOCTORS ----------
+  const doctorsListEl = $('#doctorsList');
+  function renderDoctors(list = doctors){
+    doctorsListEl.innerHTML = '';
+    list.forEach(d=>{
+      const div = document.createElement('div');
+      div.className = 'card doctor-card';
+      div.innerHTML = `
+        <div class="avatar">${d.avatar}</div>
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <div style="font-weight:700">${d.name}</div>
+              <div class="muted" style="font-size:13px">${d.title} • ${d.exp} năm kinh nghiệm</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-weight:700">${formatCurrency(d.fee)}</div>
+              <div class="muted" style="font-size:13px">Lượt khám mẫu</div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="tag">${d.specialties[0]}</span>
+            <button class="btn small" onclick="openDoctor(${d.id})">Xem chi tiết</button>
+            <button class="btn ghost small" onclick="openDoctorSchedule(${d.id})">Xem lịch</button>
+          </div>
+        </div>
+      `;
+      doctorsListEl.appendChild(div);
+    });
+
+    $('#statDoctors').textContent = list.length;
+  }
+
+  // ---------- FILTER ----------
+  function filterDoctors(){
+    const q = $('#searchInput').value.toLowerCase().trim();
+    const spec = $('#specialtyFilter').value;
+    const filtered = doctors.filter(d=>{
+      const matchQ = !q || d.name.toLowerCase().includes(q) || d.title.toLowerCase().includes(q) || d.specialties.join(' ').toLowerCase().includes(q);
+      const matchSpec = !spec || d.specialties.includes(spec);
+      return matchQ && matchSpec;
+    });
+    renderDoctors(filtered);
+  }
+
+  // ---------- DOCTOR DETAIL & SCHEDULE MODALS ----------
+  function openModal(html){
+    $('#modalContent').innerHTML = html;
+    $('#overlay').classList.add('show');
+  }
+  function closeModal(){
+    $('#overlay').classList.remove('show');
+  }
+  document.addEventListener('click', e=>{
+    if(e.target.classList.contains('overlay')) closeModal();
+  });
+
+  function openDoctor(id){
+    const d = doctors.find(x=>x.id===id);
+    const html = `
+      <div style="display:flex;gap:14px;align-items:center">
+        <div class="avatar" style="width:84px;height:84px;border-radius:12px">${d.avatar}</div>
+        <div>
+          <h3 style="margin:0">${d.name}</h3>
+          <div class="muted">${d.title} • ${d.exp} năm</div>
+          <div style="margin-top:8px;font-weight:700">${formatCurrency(d.fee)}</div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <p class="muted">Chuyên khoa: ${d.specialties.join(', ')}</p>
+        <p class="muted">Mô tả: Bác sĩ nhiều kinh nghiệm, tận tâm. (Nội dung demo)</p>
+      </div>
+
+      <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn" onclick="openDoctorSchedule(${d.id})">Xem lịch</button>
+        <button class="btn ghost" onclick="openBookModal(${d.id})">Đặt lịch</button>
+      </div>
+    `;
+    openModal(html);
+  }
+
+  // opens schedule modal (mock schedule)
+  function openDoctorSchedule(id){
+    const d = doctors.find(x=>x.id===id);
+    // generate next 5 days with slots
+    let slotsHtml = '';
+    for(let i=0;i<6;i++){
+      const date = new Date();
+      date.setDate(date.getDate()+i);
+      const dateStr = date.toLocaleDateString();
+      slotsHtml += `<div style="margin-bottom:8px"><strong>${dateStr}</strong>: 
+        <button class="btn small" onclick="openBookModal(${id},'${dateStr} 09:00')">09:00</button>
+        <button class="btn small" onclick="openBookModal(${id},'${dateStr} 11:00')">11:00</button>
+        <button class="btn small" onclick="openBookModal(${id},'${dateStr} 14:00')">14:00</button>
+      </div>`;
+    }
+
+    const html = `
+      <h3 style="margin:0">${d.name} — Lịch trống</h3>
+      <p class="muted">Chọn khung giờ để đặt. (Demo: chưa liên kết backend)</p>
+      <div style="margin-top:12px">${slotsHtml}</div>
+      <div style="margin-top:12px;display:flex;justify-content:flex-end">
+        <button class="btn ghost" onclick="closeModal()">Đóng</button>
+      </div>
+    `;
+    openModal(html);
+  }
+
+  // ---------- BOOKING ----------
+  function openBookModal(docId=null, suggestedTime=''){
+    const doctor = doctors.find(d=>d.id===docId) || {};
+    const html = `
+      <h3 style="margin:0">Đặt lịch khám</h3>
+      <div style="margin-top:8px" class="muted">Vui lòng nhập thông tin — demo lưu trên trình duyệt (localStorage)</div>
+
+      <div style="margin-top:12px" class="row">
+        <div style="flex:1">
+          <label>Tên bệnh nhân</label>
+          <input id="book_name" placeholder="Nguyen Van X" />
+        </div>
+        <div style="width:180px">
+          <label>Số điện thoại</label>
+          <input id="book_phone" placeholder="09xxxxxxxx" />
+        </div>
+      </div>
+
+      <div style="margin-top:8px" class="row">
+        <div style="flex:1">
+          <label>Bác sĩ</label>
+          <select id="book_doctor">
+            ${doctors.map(d=>`<option value="${d.id}" ${d.id===doctor.id?'selected':''}>${d.name} — ${d.title}</option>`).join('')}
+          </select>
+        </div>
+        <div style="width:180px">
+          <label>Ngày giờ</label>
+          <input id="book_datetime" placeholder="VD: 2025-12-31 09:00" value="${suggestedTime}" />
+        </div>
+      </div>
+
+      <div style="margin-top:8px">
+        <label>Ghi chú</label>
+        <textarea id="book_note" rows="3" placeholder="Triệu chứng, yêu cầu..."></textarea>
+      </div>
+
+      <div class="actions">
+        <button class="btn" onclick="submitBooking()">Xác nhận đặt lịch</button>
+        <button class="btn ghost" onclick="closeModal()">Hủy</button>
+      </div>
+    `;
+    openModal(html);
+  }
+
+  function submitBooking(){
+    const name = $('#book_name').value.trim() || 'Người dùng';
+    const phone = $('#book_phone').value.trim() || '';
+    const doctorId = Number($('#book_doctor').value);
+    const datetime = $('#book_datetime').value.trim() || new Date().toLocaleString();
+    const note = $('#book_note').value.trim();
+
+    const appts = JSON.parse(localStorage.getItem(APPT_KEY) || '[]');
+    const id = Date.now();
+    const doc = doctors.find(d=>d.id===doctorId);
+    const appt = {id, patient:name, phone, doctorId, doctorName: doc.name, datetime, note, status:'Chờ duyệt', fee: doc.fee};
+    appts.push(appt);
+    localStorage.setItem(APPT_KEY, JSON.stringify(appts));
+
+    updateAppointmentsTable();
+    updateStats();
+    closeModal();
+    alert('Đặt lịch thành công (demo): ' + name + ' → ' + doc.name + ' lúc ' + datetime);
+  }
+
+  // ---------- APPOINTMENTS TABLE ----------
+  function getAppointments(){ return JSON.parse(localStorage.getItem(APPT_KEY) || '[]') }
+  function updateAppointmentsTable(){
+    const tbody = $('#apTable tbody');
+    const appts = getAppointments();
+    tbody.innerHTML = appts.map(a=>`
+      <tr>
+        <td>${a.patient}</td>
+        <td>${a.doctorName}</td>
+        <td>${a.datetime}</td>
+        <td>${a.status}</td>
+        <td style="text-align:right">
+          <button class="btn small" onclick="cancelAppt(${a.id})">Hủy</button>
+        </td>
+      </tr>
+    `).join('') || '<tr><td colspan="5" class="muted">Chưa có lịch</td></tr>';
+    $('#statAppointments').textContent = appts.length;
+  }
+
+  function cancelAppt(id){
+    let appts = getAppointments();
+    appts = appts.filter(a=>a.id!==id);
+    localStorage.setItem(APPT_KEY, JSON.stringify(appts));
+    updateAppointmentsTable();
+    updateStats();
+  }
+
+  // ---------- ROLE SWITCHING / VIEWS ----------
+  function setRole(r){
+    role = r;
+    localStorage.setItem('sc_role', role);
+    renderRoleViews();
+    $('#roleText').textContent = capitalize(role);
+  }
+
+  function renderRoleViews(){
+    const container = $('#roleViews');
+    container.innerHTML = '';
+    if(role==='doctor'){
+      // Doctor's panel: view today's appointments + Create record (demo)
+      const appts = getAppointments().filter(a=>a.doctorId===doctors[0].id || a.doctorId===doctors[1].id || a.doctorId===doctors[2].id);
+      container.innerHTML = `
+        <div class="card">
+          <h3 style="margin:0 0 8px">Bảng điều khiển Bác sĩ (demo)</h3>
+          <p class="muted">Xem lịch, ghi bệnh án, tạo đơn thuốc (demo giao diện).</p>
+          <div style="margin-top:12px">
+            <table>
+              <thead><tr><th>Bệnh nhân</th><th>Ngày giờ</th><th>Trạng thái</th><th></th></tr></thead>
+              <tbody>
+                ${appts.map(a=>`<tr><td>${a.patient}</td><td>${a.datetime}</td><td>${a.status}</td><td style="text-align:right"><button class="btn small" onclick="openRecord(${a.id})">Ghi bệnh án</button></td></tr>`).join('') || '<tr><td colspan="4" class="muted">Không có lịch</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    } else if(role==='admin'){
+      // Admin panel: manage users/doctors (demo)
+      const total = getAppointments().length;
+      container.innerHTML = `
+        <div class="card">
+          <h3 style="margin:0 0 8px">Admin Dashboard (demo)</h3>
+          <p class="muted">Quản lý user, bác sĩ, xem thống kê (demo front-end).</p>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <div style="flex:1" class="mini-card">
+              <div class="muted">Tổng bác sĩ</div>
+              <div style="font-weight:700">${doctors.length}</div>
+            </div>
+            <div style="flex:1" class="mini-card">
+              <div class="muted">Tổng lịch</div>
+              <div style="font-weight:700">${total}</div>
+            </div>
+          </div>
+          <div style="margin-top:12px">
+            <h4 style="margin:0 0 8px">Danh sách bác sĩ (demo)</h4>
+            <table>
+              <thead><tr><th>Bác sĩ</th><th>Chuyên khoa</th><th></th></tr></thead>
+              <tbody>
+                ${doctors.map(d=>`<tr><td>${d.name}</td><td>${d.title}</td><td style="text-align:right"><button class="btn small" onclick="editDoctor(${d.id})">Sửa</button></td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    } else {
+      container.innerHTML = '';
+    }
+  }
+
+  // ---------- RECORD (doctor writes medical record) ----------
+  function openRecord(apptId){
+    const appt = getAppointments().find(a=>a.id===apptId);
+    if(!appt) return alert('Không tìm thấy lịch');
+    const html = `
+      <h3 style="margin:0">Ghi bệnh án — ${appt.patient}</h3>
+      <div style="margin-top:8px" class="muted">${appt.doctorName} • ${appt.datetime}</div>
+      <div style="margin-top:12px">
+        <label>Chẩn đoán</label>
+        <input id="rec_diag" placeholder="Ví dụ: Viêm họng" />
+      </div>
+      <div style="margin-top:8px">
+        <label>Hướng điều trị</label>
+        <textarea id="rec_plan" rows="4"></textarea>
+      </div>
+      <div style="margin-top:8px">
+        <label>Đơn thuốc (mẫu)</label>
+        <textarea id="rec_pres" rows="3" placeholder="Thuốc A 2 viên/ngày..."></textarea>
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="saveRecord(${apptId})">Lưu</button>
+        <button class="btn ghost" onclick="closeModal()">Đóng</button>
+      </div>
+    `;
+    openModal(html);
+  }
+
+  function saveRecord(apptId){
+    const diag = $('#rec_diag').value.trim();
+    const plan = $('#rec_plan').value.trim();
+    const pres = $('#rec_pres').value.trim();
+    // In demo, we simply attach record into appointment and save to localStorage
+    const appts = getAppointments();
+    for(let a of appts){
+      if(a.id===apptId){
+        a.record = {diag, plan, pres, createdAt: new Date().toLocaleString()};
+        a.status = 'Đã khám';
+      }
+    }
+    localStorage.setItem(APPT_KEY, JSON.stringify(appts));
+    updateAppointmentsTable();
+    updateStats();
+    closeModal();
+    alert('Ghi bệnh án thành công (demo).');
+  }
+
+  // ---------- ADMIN edit doctor (demo) ----------
+  function editDoctor(id){
+    const d = doctors.find(x=>x.id===id);
+    const html = `
+      <h3 style="margin:0">Chỉnh sửa bác sĩ</h3>
+      <div style="margin-top:12px">
+        <label>Tên</label>
+        <input id="edit_name" value="${d.name}" />
+      </div>
+      <div style="margin-top:8px">
+        <label>Chuyên khoa</label>
+        <input id="edit_spec" value="${d.title}" />
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="saveDoctor(${d.id})">Lưu</button>
+        <button class="btn ghost" onclick="closeModal()">Hủy</button>
+      </div>
+    `;
+    openModal(html);
+  }
+
+  function saveDoctor(id){
+    const name = $('#edit_name').value.trim();
+    const spec = $('#edit_spec').value.trim();
+    const d = doctors.find(x=>x.id===id);
+    d.name = name;
+    d.title = spec;
+    renderDoctors();
+    renderRoleViews();
+    closeModal();
+    alert('Cập nhật bác sĩ (demo) thành công.');
+  }
+
+  // ---------- AUTH MODALS (demo) ----------
+  function openLogin(){
+    const html = `
+      <h3 style="margin:0">Đăng nhập (demo)</h3>
+      <div style="margin-top:12px">
+        <label>Email</label>
+        <input id="login_email" placeholder="email@domain" />
+      </div>
+      <div style="margin-top:8px">
+        <label>Mật khẩu</label>
+        <input id="login_pwd" placeholder="••••••" />
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="doLogin()">Đăng nhập</button>
+        <button class="btn ghost" onclick="closeModal()">Hủy</button>
+      </div>
+    `;
+    openModal(html);
+  }
+  function openRegister(){
+    const html = `
+      <h3 style="margin:0">Đăng ký (demo)</h3>
+      <div style="margin-top:12px">
+        <label>Họ tên</label><input id="reg_name" />
+      </div>
+      <div style="margin-top:8px">
+        <label>Email</label><input id="reg_email" />
+      </div>
+      <div style="margin-top:8px">
+        <label>Mật khẩu</label><input id="reg_pwd" />
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="doRegister()">Đăng ký</button>
+        <button class="btn ghost" onclick="closeModal()">Hủy</button>
+      </div>
+    `;
+    openModal(html);
+  }
+
+  function doLogin(){
+    // demo: accept any login and set role to 'user'
+    setRole('user');
+    closeModal();
+    alert('Đăng nhập demo thành công — vai trò: Bệnh nhân');
+  }
+  function doRegister(){
+    setRole('user');
+    closeModal();
+    alert('Đăng ký demo thành công (vai trò: Bệnh nhân).');
+  }
+
+  // ---------- OPEN MY APPOINTMENTS ----------
+  function openMyAppointments(){
+    const appts = getAppointments();
+    const rows = appts.map(a=>`<div style="padding:8px;border-bottom:1px solid #f1f5f9"><strong>${a.patient}</strong> → ${a.doctorName} <div class="muted">${a.datetime}</div></div>`).join('') || '<div class="muted">Chưa có lịch</div>';
+    const html = `
+      <h3 style="margin:0">Lịch hẹn của tôi</h3>
+      <div style="margin-top:12px">${rows}</div>
+      <div style="margin-top:12px;display:flex;justify-content:flex-end">
+        <button class="btn ghost" onclick="closeModal()">Đóng</button>
+      </div>
+    `;
+    openModal(html);
+  }
+
+  // ---------- UTILS ----------
+  function formatCurrency(v){ return (v).toLocaleString('vi-VN') + '₫' }
+  function capitalize(s){ return s.charAt(0).toUpperCase()+s.slice(1) }
+
+  // ---------- STATS & CHART ----------
+  let revChart;
+  function renderChart(){
+    const ctx = document.getElementById('revChart').getContext('2d');
+    const labels = ['T1','T2','T3','T4','T5','T6'];
+    // random demo data based on appointments count
+    const appts = getAppointments();
+    const data = labels.map((_,i)=>((appts.length + i) * 100000));
+    revChart = new Chart(ctx, {
+      type: 'bar',
+      data: {labels, datasets:[{label:'Doanh thu mẫu', data, borderWidth:1}]},
+      options: {plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true}}}
+    });
+  }
+
+  function updateStats(){
+    const appts = getAppointments();
+    $('#statAppointments').textContent = appts.length;
+    const revenue = appts.reduce((s,a)=>s + (a.fee || 0), 0);
+    $('#statRevenue').textContent = revenue.toLocaleString('vi-VN') + '₫';
+    if(revChart){
+      revChart.data.datasets[0].data = revChart.data.labels.map((_,i)=> revenue * (0.2 + i*0.1));
+      revChart.update();
+    }
+  }
+
+  // ---------- DOCTOR RECORD DETAILS (view) ----------
+  function openRecordView(apptId){
+    const appt = getAppointments().find(a=>a.id===apptId);
+    if(!appt || !appt.record) return alert('Không có bệnh án');
+    const r = appt.record;
+    const html = `
+      <h3 style="margin:0">Bệnh án — ${appt.patient}</h3>
+      <div style="margin-top:8px" class="muted">${appt.doctorName} • ${appt.datetime}</div>
+      <div style="margin-top:12px">
+        <strong>Chẩn đoán</strong><div class="muted">${r.diag}</div>
+        <strong>Hướng điều trị</strong><div class="muted">${r.plan}</div>
+        <strong>Đơn thuốc</strong><div class="muted">${r.pres}</div>
+      </div>
+      <div style="margin-top:12px;display:flex;justify-content:flex-end">
+        <button class="btn ghost" onclick="closeModal()">Đóng</button>
+      </div>
+    `;
+    openModal(html);
+  }
+
+  // ---------- INITIALIZE PAGE ----------
+  function init(){
+    renderDoctors();
+    updateAppointmentsTable();
+    renderRoleViews();
+    $('#roleText').textContent = capitalize(role);
+
+    // init swiper
+    const swiper = new Swiper('#heroSwiper', {loop:true, autoplay:{delay:3500}, pagination:{el:'.swiper-pagination', clickable:true}});
+
+    // init chart
+    renderChart();
+    updateStats();
+  }
+
+  // run init
+  init();
+
+  // expose some functions to global (for inline onclick handlers)
+  window.openDoctor = openDoctor;
+  window.openDoctorSchedule = openDoctorSchedule;
+  window.openBookModal = openBookModal;
+  window.openMyAppointments = openMyAppointments;
+  window.openLogin = openLogin;
+  window.openRegister = openRegister;
+  window.setRole = setRole;
+  window.openRecord = openRecord;
+  window.openRecordView = openRecordView;
+  window.editDoctor = editDoctor;
+  window.filterDoctors = filterDoctors;
+  window.cancelAppt = cancelAppt;
+
+  </script>
+</body>
+</html>

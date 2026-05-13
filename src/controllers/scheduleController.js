@@ -39,20 +39,47 @@ export const createSchedule = async (req, res) => {
 export const getScheduleByDoctor = async (req, res) => {
   try {
     const doctor_id = req.params.doctor_id;
+    const { available, date } = req.query;
 
-    const [rows] = await db.query(
-      `SELECT * FROM doctor_schedules 
-       WHERE doctor_id = ? 
-       ORDER BY date ASC, start_time ASC`,
-      [doctor_id]
-    );
+    let sql = `SELECT * FROM doctor_schedules WHERE doctor_id = ?`;
+    const params = [doctor_id];
 
+    if (date) {
+      sql += ` AND date = ?`;
+      params.push(date);
+    }
+
+    if (available === "1") {
+      sql += ` AND is_available = TRUE`;
+    }
+
+    sql += ` ORDER BY date ASC, start_time ASC`;
+
+    const [rows] = await db.query(sql, params);
     res.json(rows);
   } catch (error) {
     console.error("getScheduleByDoctor ERROR:", error);
     res.status(500).json({ error: error.message });
   }
 };
+export const getMyDoctorSchedules = async (req, res) => {
+  try {
+    const doctor_user_id = req.user.id;
+    const [doctor] = await db.query("SELECT id FROM doctors WHERE user_id=?", [doctor_user_id]);
+    if (doctor.length === 0) return res.status(400).json({ message: "Doctor profile not found" });
+
+    const doctor_id = doctor[0].id;
+    const [rows] = await db.query(
+      `SELECT * FROM doctor_schedules WHERE doctor_id=? ORDER BY date ASC, start_time ASC`,
+      [doctor_id]
+    );
+    res.json(rows);
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+};
+
+
 
 /**
  * Cập nhật lịch (doctor hoặc admin)

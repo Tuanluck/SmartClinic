@@ -1,21 +1,23 @@
 import express from "express";
 import {
-  createSchedule,
   getScheduleByDoctor,
+  getMyDoctorSchedules,
+  createSchedule,
   updateSchedule,
 } from "../controllers/scheduleController.js";
 
-import { protect, adminOnly, doctorOnly } from "../middleware/authMiddleware.js";
+import { protect, doctorOnly } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
-// Doctor hoặc Admin tạo schedule
-router.post("/", protect, createSchedule);
-
-// Lấy lịch của 1 bác sĩ
+// user xem lịch của bác sĩ (public / user)
 router.get("/doctor/:doctor_id", getScheduleByDoctor);
 
-// Admin hoặc Doctor update schedule
-router.put("/:id", protect, updateSchedule);
+// DOCTOR xem lịch của CHÍNH MÌNH
+router.get("/doctor/my", protect, doctorOnly, getMyDoctorSchedules);
+
+// (optional) tạo / update lịch thủ công
+router.post("/", protect, doctorOnly, createSchedule);
+router.put("/:id", protect, doctorOnly, updateSchedule);
 
 export default router;
